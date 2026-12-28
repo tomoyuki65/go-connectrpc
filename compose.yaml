@@ -1,0 +1,17 @@
+services:
+  api:
+    container_name: go-connectrpc-api
+    build:
+      context: .
+      dockerfile: ./deploy/docker/local/go/Dockerfile
+    command: air -c .air.toml
+    # graceful shutdownの完了を待つ時間（.air.tomlのkill_delayより長くする）
+    stop_grace_period: 35s
+    volumes:
+      - ./src:/go/src
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    tty: true
+    stdin_open: true

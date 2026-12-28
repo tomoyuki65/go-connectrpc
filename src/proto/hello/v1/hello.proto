@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package hello.v1;
+
+option go_package = "go-connectrpc/gen/hello/v1;hellov1";
+
+service HelloService {
+  rpc SayHello(SayHelloRequest) returns (SayHelloResponse) {
+    // 副作用がなく、データの状態を変更しないRPCとして定義する。
+    // HTTP GETによるリクエストを可能にする。
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+}
+
+message SayHelloRequest {}
+
+message SayHelloResponse {
+  string message = 1;
+}

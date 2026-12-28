@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package text.v1;
+
+import "buf/validate/validate.proto";
+
+option go_package = "go-connectrpc/gen/text/v1;textv1";
+
+service TextService {
+  rpc EchoText(EchoTextRequest) returns (EchoTextResponse) {}
+}
+
+message EchoTextRequest {
+  string text = 1 [
+    // 必須(空文字もエラーになる)
+    (buf.validate.field).required = true,
+    // 10文字以内
+    (buf.validate.field).string.max_len = 10
+  ];
+}
+
+message EchoTextResponse {
+  string text = 1;
+}
