@@ -267,8 +267,6 @@ Base URL: http://localhost:8080
   
 Base URL: ws://localhost:8080  
   
----
-  
 - /streaming.v1.StreamingService/SummarizeNumbers
   - **通信方式:** Client Streaming（クライアントストリーミング）
   - **概要:** クライアントから数値を1件ずつ送信し、送信完了後にサーバーから集計結果を1回だけ返却する。
