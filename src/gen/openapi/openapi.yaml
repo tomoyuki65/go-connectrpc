@@ -1,0 +1,111 @@
+openapi: 3.1.0
+info:
+  title: go-connectrpc REST API
+  version: 1.0.0
+  description: API documentation for go-connectrpc REST API
+paths:
+  /api/v1/hello:
+    get:
+      tags:
+        - api.hello.v1.HelloService
+      summary: SayHello
+      operationId: api.hello.v1.HelloService.SayHello
+      responses:
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/google.rpc.Status'
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.hello.v1.SayHelloResponse'
+  /api/v1/text:
+    post:
+      tags:
+        - api.text.v1.TextService
+      summary: EchoText
+      operationId: api.text.v1.TextService.EchoText
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.text.v1.EchoTextRequest'
+        required: true
+      responses:
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/google.rpc.Status'
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.text.v1.EchoTextResponse'
+components:
+  schemas:
+    api.hello.v1.SayHelloRequest:
+      type: object
+      title: SayHelloRequest
+      additionalProperties: false
+    api.hello.v1.SayHelloResponse:
+      type: object
+      properties:
+        message:
+          type: string
+          title: message
+      title: SayHelloResponse
+      additionalProperties: false
+    api.text.v1.EchoTextRequest:
+      type: object
+      properties:
+        text:
+          type: string
+          title: text
+          maxLength: 10
+      title: EchoTextRequest
+      required:
+        - text
+      additionalProperties: false
+    api.text.v1.EchoTextResponse:
+      type: object
+      properties:
+        text:
+          type: string
+          title: text
+      title: EchoTextResponse
+      additionalProperties: false
+    google.protobuf.Any:
+      type: object
+      properties:
+        '@type':
+          type: string
+          description: A URL/resource name that uniquely identifies the type of the serialized message.
+      additionalProperties: true
+      description: Contains an arbitrary serialized message along with a @type that describes the type of the serialized message.
+    google.rpc.Status:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int32
+          description: The status code, which should be an enum value of google.rpc.Code.
+        message:
+          type: string
+          description: A developer-facing error message.
+        details:
+          type: array
+          items:
+            $ref: '#/components/schemas/google.protobuf.Any'
+          description: A list of messages that carry the error details.
+      description: The Status type defines a logical error model suitable for gRPC and REST APIs.
+security: []
+tags:
+  - name: api.hello.v1.HelloService
+  - name: api.text.v1.TextService

@@ -282,7 +282,30 @@ Base URL: http://localhost:8080
     ```header
     Content-Type: application/connect+json
     ```
-
+---
+  
+  - GET /api/v1/hello  
+    「{ "message": "Hello World !!" }」を出力  
+  
+---
+  
+  - POST /api/v1/text  
+    リクエストボディの「text」の値をメッセージとして出力  
+  
+  **Request Body**
+  
+  | 項目 | 型 | 必須 | 説明 |
+  |---|---|---|---|
+  | text | string | ○ | 文字列（10文字以内） |
+  
+  **Example**  
+  
+  ```json
+  {
+    "message": "1234567890"
+  }
+  ```
+  
 ---
   
 ### WebSocket API
@@ -414,3 +437,4 @@ Base URL: ws://localhost:8080
 <br/>
   
 ## 参考記事
+[・Go言語（Golang）とConnect RPCによるAPI開発入門！【Docker・スキーマ駆動開発・DDD・gRPC・REST】](https://golang.tomoyuki65.com/go-connect-rpc-api)

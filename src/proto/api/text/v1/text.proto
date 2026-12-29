@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package api.text.v1;
+
+import "google/api/annotations.proto";
+import "buf/validate/validate.proto";
+
+option go_package = "go-connectrpc/gen/api/text/v1;apitextv1";
+
+service TextService {
+  rpc EchoText(EchoTextRequest) returns (EchoTextResponse) {
+    // エンドポイント設定
+    option (google.api.http) = {
+      post: "/api/v1/text"
+      body: "*"
+    };
+  }
+}
+
+message EchoTextRequest {
+  string text = 1 [
+    // 必須(空文字もエラーになる)
+    (buf.validate.field).required = true,
+    // 10文字以内
+    (buf.validate.field).string.max_len = 10
+  ];
+}
+
+message EchoTextResponse {
+  string text = 1;
+}

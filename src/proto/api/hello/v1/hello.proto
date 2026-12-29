@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package api.hello.v1;
+
+import "google/api/annotations.proto";
+
+option go_package = "go-connectrpc/gen/api/hello/v1;apihellov1";
+
+service HelloService {
+  rpc SayHello(SayHelloRequest) returns (SayHelloResponse) {
+    // 副作用がなく、データの状態を変更しないRPCとして定義する。
+    // HTTP GETによるリクエストを可能にする。
+    option idempotency_level = NO_SIDE_EFFECTS;
+    // エンドポイント設定
+    option (google.api.http) = {get: "/api/v1/hello"};
+  }
+}
+
+message SayHelloRequest {}
+
+message SayHelloResponse {
+  string message = 1;
+}

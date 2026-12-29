@@ -1,8 +1,8 @@
 package di
 
 import (
-	// apihellohandler "go-connectrpc/internal/presentation/handler/supporting/api/hello"
-	// apitexthandler "go-connectrpc/internal/presentation/handler/supporting/api/text"
+	apihellohandler "go-connectrpc/internal/presentation/handler/supporting/api/hello"
+	apitexthandler "go-connectrpc/internal/presentation/handler/supporting/api/text"
 	hellohandler "go-connectrpc/internal/presentation/handler/supporting/hello"
 	streaminghandler "go-connectrpc/internal/presentation/handler/supporting/streaming"
 	texthandler "go-connectrpc/internal/presentation/handler/supporting/text"
@@ -12,14 +12,13 @@ import (
 )
 
 type Container struct {
-	// RPC用ハンドラー
 	HelloHandler     *hellohandler.Handler
 	TextHandler      *texthandler.Handler
 	StreamingHandler *streaminghandler.Handler
 
-	// REST用ハンドラー
-	// APIHelloHandler *apihellohandler.Handler
-	// APITextHandler  *apitexthandler.Handler
+	// REST用
+	APIHelloHandler *apihellohandler.Handler
+	APITextHandler  *apitexthandler.Handler
 }
 
 func NewContainer() *Container {
@@ -33,7 +32,8 @@ func NewContainer() *Container {
 		TextHandler:      texthandler.NewHandler(textUsecase),
 		StreamingHandler: streaminghandler.NewHandler(streamingUsecase),
 
-		// APIHelloHandler: apihellohandler.NewHandler(helloUsecase),
-		// APITextHandler:  apitexthandler.NewHandler(textUsecase),
+		// REST用
+		APIHelloHandler: apihellohandler.NewHandler(helloUsecase),
+		APITextHandler:  apitexthandler.NewHandler(textUsecase),
 	}
 }
