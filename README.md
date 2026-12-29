@@ -252,6 +252,12 @@ Base URL: http://localhost:8080
   |---|---|---|---|
   | start | number | ○ | 数値（1以上10以下、未指定は0でエラー） |  
   
+  **buf curlコマンドの実行例**  
+
+  ```bash
+  docker compose exec api buf curl -d '{"start": 4}' http://localhost:8080/streaming.v1.StreamingService/CountDown
+  ```
+  
   **注意事項**  
   
   - Postmanから実行する場合、Pre-request Scriptに以下のスクリプトを定義して下さい。
@@ -318,7 +324,13 @@ Base URL: ws://localhost:8080
     "average": 10
   }
   ```
+  
+  **buf curlコマンドの実行例**  
 
+  ```bash
+  docker compose exec api buf curl -d '{"value":10}{"value":20}{"value":45}' http://localhost:8080/streaming.v1.StreamingService/SummarizeNumbers
+  ```
+  
   **注意事項**
   
   - Postmanから実行する場合、対応したメッセージ送信手順が必要です。
@@ -373,6 +385,14 @@ Base URL: ws://localhost:8080
     "average": 10
   }
   ```
+  
+  **buf curlコマンドの実行例**  
+
+  ```bash
+  docker compose exec api buf curl -d @- http://localhost:8080/streaming.v1.StreamingService/AccumulateNumbers
+  ```
+    - 実行後に入力受付状態になり、「{"value":10}」のように入力して実行後、レスポンスが返ってきます。
+    - 終了したい場合は、ショートカットキー「Ctrl + D」を実行して下さい。
   
   **注意事項**
   
