@@ -1,0 +1,82 @@
+syntax = "proto3";
+
+package streaming.v1;
+
+import "buf/validate/validate.proto";
+
+option go_package = "go-connectrpc/gen/streaming/v1;streamingv1";
+
+service StreamingService {
+  // サーバーストリーミング
+  // 開始値を1回だけ受信し、0になるまで1秒ごとに数値を返す。
+  rpc CountDown(CountDownRequest) returns (stream CountDownResponse) {}
+
+  // クライアントストリーミング
+  // 数値を1件ずつ受信し、送信完了後に集計結果を1回だけ返す。
+  rpc SummarizeNumbers(stream SummarizeNumbersRequest) returns (SummarizeNumbersResponse) {}
+
+  // 双方向ストリーミング
+  // 数値を1件受信するごとに、その時点の集計結果を返す。
+  rpc AccumulateNumbers(stream AccumulateNumbersRequest) returns (stream AccumulateNumbersResponse) {}
+}
+
+message CountDownRequest {
+  int32 start = 1 [
+    // 1以上10以下（未指定は0として扱われ、エラーになる）
+    // 1秒に1件返すため、上限を増やす場合はサーバーのタイムアウトも見直す
+    (buf.validate.field).int32 = {
+      gte: 1
+      lte: 10
+    }
+  ];
+}
+
+message CountDownResponse {
+  // 残りの数値
+  // optionalは、0の場合もJSONで省略されないようにするために付ける
+  optional int32 value = 1;
+}
+
+message SummarizeNumbersRequest {
+  // optionalは、0と未指定を区別するために付ける
+  optional int32 value = 1 [
+    // 必須(0は許可し、未指定はエラーになる)
+    (buf.validate.field).required = true,
+    // 0以上1000以下
+    (buf.validate.field).int32 = {
+      gte: 0
+      lte: 1000
+    }
+  ];
+}
+
+message SummarizeNumbersResponse {
+  // 件数
+  int64 count = 1;
+  // 合計
+  int64 sum = 2;
+  // 平均（0件の場合は0）
+  double average = 3;
+}
+
+message AccumulateNumbersRequest {
+  // optionalは、0と未指定を区別するために付ける
+  optional int32 value = 1 [
+    // 必須(0は許可し、未指定はエラーになる)
+    (buf.validate.field).required = true,
+    // 0以上1000以下
+    (buf.validate.field).int32 = {
+      gte: 0
+      lte: 1000
+    }
+  ];
+}
+
+message AccumulateNumbersResponse {
+  // その時点までの件数
+  int64 count = 1;
+  // その時点までの合計
+  int64 sum = 2;
+  // その時点までの平均
+  double average = 3;
+}

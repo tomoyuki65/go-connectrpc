@@ -134,6 +134,22 @@ docker compose up -d
   
 <br/>
   
+## proto追加・修正後に使うコマンド
+  
+### 1. proto用のコード解析チェック
+  
+```
+docker compose run --rm api buf lint
+```
+  
+### 2. protoからコード生成
+  
+```
+docker compose run --rm api buf generate
+```
+  
+<br/>
+  
 ## コード修正後に使うコマンド
   
 ### 1. go.modの修正
@@ -377,5 +393,4 @@ Base URL: ws://localhost:8080
   
 <br/>
   
-## 参考記事  
-  
+## 参考記事

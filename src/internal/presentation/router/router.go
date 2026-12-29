@@ -13,7 +13,7 @@ import (
 	// "go-connectrpc/gen/api/hello/v1/apihellov1connect"
 	// "go-connectrpc/gen/api/text/v1/apitextv1connect"
 	"go-connectrpc/gen/hello/v1/hellov1connect"
-	// "go-connectrpc/gen/streaming/v1/streamingv1connect"
+	"go-connectrpc/gen/streaming/v1/streamingv1connect"
 	"go-connectrpc/gen/text/v1/textv1connect"
 	"go-connectrpc/internal/di"
 	"go-connectrpc/internal/presentation/middleware"
@@ -23,7 +23,8 @@ import (
 // ここで設定した時間を超えると、サーバーはクライアントとの接続を切断する
 // 指定がない場合は、HTTP_READ_TIMEOUTとHTTP_WRITE_TIMEOUTが適用される
 var streamTimeouts = map[string]time.Duration{
-	// streamingv1connect.StreamingServiceXxxProcedure: 30 * time.Minute,
+	streamingv1connect.StreamingServiceSummarizeNumbersProcedure:  5 * time.Minute,
+	streamingv1connect.StreamingServiceAccumulateNumbersProcedure: 5 * time.Minute,
 }
 
 func NewRouter(c *di.Container, rpcOptions ...connecthttp.Option) (http.Handler, error) {
@@ -34,7 +35,7 @@ func NewRouter(c *di.Container, rpcOptions ...connecthttp.Option) (http.Handler,
 	// RPC用ルーティング設定
 	hellov1connect.RegisterHelloServiceHandler(rpcServer, c.HelloHandler)
 	textv1connect.RegisterTextServiceHandler(rpcServer, c.TextHandler)
-	// streamingv1connect.RegisterStreamingServiceHandler(rpcServer, c.StreamingHandler)
+	streamingv1connect.RegisterStreamingServiceHandler(rpcServer, c.StreamingHandler)
 
 	// gRPCサーバーリフレクションを有効化（Mountより前に設定必要）
 	grpcreflect.Register(rpcServer)
